@@ -220,6 +220,7 @@ function routeAfterAuth() {
   if (userPemasukan.length === 0) {
     document.getElementById("app-section").classList.add("hidden");
     document.getElementById("onboarding-section").classList.remove("hidden");
+    document.getElementById("btn-kembali-dashboard").classList.add("hidden");
     document.getElementById("onboard-user-name").textContent = user.nama;
     hideAlert("onboarding-alert");
     return;
@@ -227,6 +228,34 @@ function routeAfterAuth() {
 
   document.getElementById("onboarding-section").classList.add("hidden");
   renderApp();
+}
+
+function openTambahAnggaranPage() {
+  const user = getCurrentUser();
+  if (!user) return;
+
+  hideAlert("app-alert");
+  hideAlert("onboarding-alert");
+  document.getElementById("app-section").classList.add("hidden");
+  document.getElementById("onboarding-section").classList.remove("hidden");
+  document.getElementById("btn-kembali-dashboard").classList.remove("hidden");
+  document.getElementById("onboard-user-name").textContent = user.nama;
+
+  const bulanAktif = Number(document.getElementById("filter-bulan").value) || 12;
+  const tahunAktif = Number(document.getElementById("filter-tahun").value) || 2026;
+  document.getElementById("onboard-bulan").value = bulanAktif;
+  document.getElementById("onboard-tahun").value = tahunAktif;
+
+  const existing = cekPemasukanBulanan(user.idPengguna, bulanAktif, tahunAktif);
+  document.getElementById("onboard-nominal").value = existing ? existing.nominal : "";
+}
+
+function kembaliKeDashboard() {
+  hideAlert("onboarding-alert");
+  document.getElementById("onboarding-section").classList.add("hidden");
+  const bulanAktif = Number(document.getElementById("filter-bulan").value) || 12;
+  const tahunAktif = Number(document.getElementById("filter-tahun").value) || 2026;
+  renderApp(bulanAktif, tahunAktif);
 }
 
 // --- INPUT PEMASUKAN BULANAN DI AWAL (FR-03 / UC-03) ---

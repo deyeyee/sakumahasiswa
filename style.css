@@ -244,6 +244,16 @@ body {
   margin-bottom: 18px;
 }
 
+.add-budget-prompt {
+  margin-top: 8px;
+  line-height: 1.35;
+}
+
+.add-budget-prompt .inline-link-btn {
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .inline-link-btn {
   background: none;
   border: none;

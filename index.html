@@ -157,6 +157,7 @@
 
         <div class="onboarding-actions">
           <button type="submit" class="btn btn-primary btn-block">Simpan Pemasukan & Masuk ke Dashboard</button>
+          <button type="button" id="btn-kembali-dashboard" class="btn btn-ghost btn-block hidden" onclick="kembaliKeDashboard()">Kembali ke Dashboard</button>
           <button type="button" class="btn btn-ghost btn-block" onclick="handleLogout()">Keluar Akun</button>
         </div>
       </form>
@@ -256,6 +257,9 @@
           </div>
           <strong id="dash-pemasukan">Rp 0</strong>
           <small class="summary-foot">Alokasi uang bulanan terdaftar</small>
+          <p class="add-budget-prompt">
+            <button type="button" class="inline-link-btn" onclick="openTambahAnggaranPage()">( mau tambah anggaran? klik ini ya )</button>
+          </p>
         </div>
 
         <div class="summary-card card-hover">
